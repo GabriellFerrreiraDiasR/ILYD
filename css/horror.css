@@ -1,0 +1,35 @@
+/* =========================================================
+   horror.css — corrupção da interface
+
+   body[data-corruption="0..9"] = FASES 1..10 do pedido.
+   Nesta etapa só existem escurecimento, saturação e vinheta.
+   Glitches, corações quebrados e a cena final entram na Etapa 5.
+   ========================================================= */
+
+:root {
+  --c-bri: 1; --c-sat: 1; --c-vig: 0; --c-red: 0;
+}
+
+.stage {
+  filter: saturate(var(--c-sat)) brightness(var(--c-bri));
+  transition: filter 1.6s ease;
+}
+
+/* vinheta escura + vermelha nas bordas */
+.stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 70; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 38%, rgba(0, 0, 0, var(--c-vig)) 100%),
+    radial-gradient(ellipse at center, transparent 30%, rgba(140, 0, 20, var(--c-red)) 100%);
+  transition: background 1.6s ease;
+}
+
+body[data-corruption="1"] { --c-bri: .95; }                                   /* fase 2: cores mais escuras */
+body[data-corruption="2"] { --c-bri: .9;  --c-vig: .25; }                     /* fase 3: sombras aumentando */
+body[data-corruption="3"] { --c-bri: .86; --c-vig: .35; --c-sat: .7; }        /* fase 4: saturação caindo */
+body[data-corruption="4"] { --c-bri: .82; --c-vig: .45; --c-sat: .6; --c-red: .2; }   /* fase 5: vermelho aparece */
+body[data-corruption="5"] { --c-bri: .78; --c-vig: .5;  --c-sat: .5; --c-red: .3; }   /* fase 6 */
+body[data-corruption="6"] { --c-bri: .72; --c-vig: .58; --c-sat: .45; --c-red: .38; } /* fase 7 */
+body[data-corruption="7"] { --c-bri: .64; --c-vig: .66; --c-sat: .4; --c-red: .46; }  /* fase 8 */
+body[data-corruption="8"] { --c-bri: .45; --c-vig: .8;  --c-sat: .35; --c-red: .6; }  /* fase 9: quase preto */
+body[data-corruption="9"] { --c-bri: .3;  --c-vig: .92; --c-sat: .6; --c-red: .8; }   /* fase 10: preto + vermelho */

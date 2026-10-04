@@ -1,0 +1,24 @@
+COMO TROCAR OS DESENHOS E OS SONS
+
+O jogo já funciona sem nenhum arquivo aqui: ele usa desenhos e sons provisórios.
+Quando você colocar um arquivo com o nome certo, ele passa a ser usado sozinho.
+(Os nomes e caminhos podem ser mudados em js/data.js, em GAME_CONFIG.assets.)
+
+PERSONAGENS (PNG com fundo transparente, de preferência na vertical)
+  assets/characters/duda-idle.png        duda-happy.png      duda-surprised.png
+  assets/characters/duda-confused.png    duda-thinking.png   duda-sad.png
+  assets/characters/duda-scared.png      duda-smile.png      duda-letter.png
+  assets/characters/eu-idle.png          eu-smile.png        eu-dark.png
+  assets/characters/abraco.png           (cena final do abraço)
+  Se faltar uma expressão, o jogo usa o "idle" da mesma personagem.
+
+MASCOTE DA LULU
+  assets/lulu/lulu-idle.png   lulu-happy.png   lulu-confused.png
+
+GATO E RATO
+  assets/cats/gato.png
+  assets/mice/rato.png
+
+ÁUDIO
+  Músicas: assets/audio/menu.mp3  normal.mp3  minigame.mp3  secret.mp3
+  Efeitos: assets/audio/click.wav  correct.wav  wrong.wav  transition.wav  horror.wav

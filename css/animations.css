@@ -1,0 +1,68 @@
+/* =========================================================
+   animations.css — microanimações e keyframes
+   ========================================================= */
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(10px) scale(.99); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes particle-rise {
+  0%   { opacity: 0;  transform: translate(0, 0) rotate(0deg); }
+  10%  { opacity: .9; }
+  85%  { opacity: .7; }
+  100% { opacity: 0;  transform: translate(var(--dx, 0), -115vh) rotate(var(--rot, 30deg)); }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-9px) rotate(3deg); }
+}
+.bob { animation: bob 3.2s ease-in-out infinite; }
+.bob.delay { animation-delay: -1.6s; }
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1.012, 1.022); }
+}
+.breathe { animation: breathe 4s ease-in-out infinite; }
+
+@keyframes pop {
+  0%   { transform: scale(.85); opacity: 0; }
+  60%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop .35s ease both; }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+.wiggle { animation: wiggle .4s ease 2; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: .4; transform: scale(.85); }
+  50%      { opacity: 1;  transform: scale(1.15); }
+}
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.shake { animation: shake .4s ease; }
+
+/* quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

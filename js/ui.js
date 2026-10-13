@@ -102,7 +102,7 @@ const Particles = {
     if (!this.layer || this.layer.childElementCount >= this.max) return;
     const glyph = UI.pick(this.glyphs);
     const p = document.createElement("span");
-    const kind = glyph === "♥" || glyph === "♡" ? "p-heart" : glyph === "✨" ? "p-spark" : "p-star";
+    const kind = glyph === "♥" || glyph === "♡" ? "p-heart" : glyph === "✨" ? "p-spark" : glyph === "♪" ? "p-note" : "p-star";
     p.className = `particle ${kind}`;
     p.textContent = glyph;
     p.style.left = `${UI.rand(2, 96)}%`;
@@ -113,6 +113,31 @@ const Particles = {
     if (scatter) p.style.animationDelay = `-${UI.rand(0, 8).toFixed(1)}s`;
     p.addEventListener("animationend", () => p.remove());
     this.layer.appendChild(p);
+  }
+};
+
+/* Explosãozinha de corações/estrelas a partir de um elemento */
+Particles.burst = function (anchor, glyphs = ["♥", "♡", "✦", "✨"], count = 10) {
+  const layer = document.getElementById("burst");
+  if (!layer || !anchor || UI.reducedMotion()) return;
+  const stage = layer.getBoundingClientRect();
+  const box = anchor.getBoundingClientRect();
+  const cx = box.left + box.width / 2 - stage.left;
+  const cy = box.top + box.height / 3 - stage.top;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    const g = UI.pick(glyphs);
+    p.className = `burst-p ${g === "♥" || g === "♡" ? "p-heart" : g === "♪" ? "p-note" : "p-star"}`;
+    p.textContent = g;
+    p.style.left = `${cx}px`;
+    p.style.top = `${cy}px`;
+    const ang = (Math.PI * 2 * i) / count + UI.rand(-0.3, 0.3);
+    const dist = UI.rand(60, 150);
+    p.style.setProperty("--bx", `${(Math.cos(ang) * dist).toFixed(0)}px`);
+    p.style.setProperty("--by", `${(Math.sin(ang) * dist - 40).toFixed(0)}px`);
+    p.style.fontSize = `${UI.rand(1.1, 2).toFixed(2)}rem`;
+    p.addEventListener("animationend", () => p.remove());
+    layer.appendChild(p);
   }
 };
 

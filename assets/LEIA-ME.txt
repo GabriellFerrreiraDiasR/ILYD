@@ -21,4 +21,5 @@ GATO E RATO
 
 ÁUDIO
   Músicas: assets/audio/menu.mp3  normal.mp3  minigame.mp3  secret.mp3
+           assets/audio/from-the-start.mp3   (música do final normal; coloque o SEU arquivo)
   Efeitos: assets/audio/click.wav  correct.wav  wrong.wav  transition.wav  horror.wav

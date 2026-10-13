@@ -66,3 +66,12 @@
     transition-duration: .01ms !important;
   }
 }
+
+@keyframes burst-out {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.4); }
+  15%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(1.1) rotate(25deg); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 7s linear infinite; }

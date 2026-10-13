@@ -53,6 +53,21 @@ const Hud = {
     </svg>`;
   },
 
+  /* Atualiza os corações (nunca chega a zero: o jogo não tem "game over") */
+  setHearts(n) {
+    gameState.hearts = Math.max(1, Math.min(GAME_CONFIG.maxHearts, n));
+    this.render();
+    this.animate("shake");
+  },
+
+  animate(cls) {
+    const glass = this.el && this.el.querySelector(".hud-glass");
+    if (!glass) return;
+    glass.classList.remove("shake", "pop");
+    void glass.offsetWidth;
+    glass.classList.add(cls);
+  },
+
   render() {
     if (!this.el) return;
     const max = GAME_CONFIG.maxHearts;

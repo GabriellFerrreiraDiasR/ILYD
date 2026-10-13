@@ -6,7 +6,7 @@
 /* Expressões disponíveis. Cada uma pode ter uma imagem própria:
    assets/characters/duda-<expressao>.png  (ex.: duda-happy.png)
    Se a imagem não existir, o jogo usa o desenho SVG embutido. */
-const DUDA_EXPRESSIONS = ["idle", "happy", "surprised", "confused", "thinking", "sad", "scared", "smile", "letter"];
+const DUDA_EXPRESSIONS = ["idle", "happy", "surprised", "confused", "thinking", "sad", "scared", "smile", "letter", "silly"];
 const EU_EXPRESSIONS = ["idle", "smile", "dark"];
 const MASCOT_EXPRESSIONS = ["idle", "happy", "confused"];
 
@@ -25,6 +25,7 @@ const GAME_CONFIG = {
 
   /* ---- Quiz (Etapa 2) ---- */
   quizQuestionCount: 5,
+  quizMaxIntentScore: 4,       // o quiz sozinho nunca passa disso (o limite secreto é maior)
 
   /* ---- Gatos e Ratos (Etapa 3) ---- */
   catMouseDuration: 15000,
@@ -48,7 +49,9 @@ const GAME_CONFIG = {
         menu: "assets/audio/menu.mp3",
         normal: "assets/audio/normal.mp3",
         minigame: "assets/audio/minigame.mp3",
-        secret: "assets/audio/secret.mp3"
+        secret: "assets/audio/secret.mp3",
+        // Música do final da rota normal (Etapa 4). Coloque o SEU arquivo aqui.
+        fromTheStart: "assets/audio/from-the-start.mp3"
       },
       sfx: {
         click: "assets/audio/click.wav",
@@ -102,10 +105,42 @@ const TEXTS = {
     { who: "eu",       mood: "smile",     text: "Fiz sim kkkkk. São só três joguinhos rapidinhos. Tem Lulu, tem gatinho, tem rato... e um copo de gin que a gente finge que é só desenho." },
     { who: "duda",     mood: "happy",     text: "Tá bom, eu quero jogar!" },
     { who: "eu",       mood: "happy",     text: "Só tenta de verdade, tá? ♡ O jogo percebe quando a gente joga no automático." },
-    { who: "duda",     mood: "thinking",  text: "Hmm... tá. Vamos ver no que dá." }
+    { who: "duda",     mood: "thinking",  text: "Hmm... tá. Vamos ver no que dá." },
+    { who: "eu",       mood: "happy",     text: "E se você chegar até o final, tem uma trilha sonora te esperando. Dica: é jazz, é fofa e é a Laufey ♪" },
+    { who: "duda",     mood: "surprised", text: "PARA. Você colocou Laufey?! Agora eu preciso zerar esse jogo." }
   ],
 
-  quiz: { title: "Quanto você conhece a Lulu?" },
+  quiz: {
+    title: "Quanto você conhece a Lulu?",
+    progress: "Pergunta {n} de {total}",
+    next: "PRÓXIMA",
+    finish: "VER RESULTADO",
+    keysHint: "dica: as teclas 1 a 4 também funcionam",
+    reveal: "Era: {answer}",
+    correct: [
+      "Acertou! ♡",
+      "Isso! A Lulu ficou orgulhosa ✨",
+      "Sabia que você sabia kkkk",
+      "Fã de verdade! Isso merece Laufey no repeat ♪",
+      "Perfeita!"
+    ],
+    wrong: [
+      "Ops! Quase...",
+      "Kkkkk a Lulu transformou sua resposta num bichinho.",
+      "Hmm, não foi dessa vez.",
+      "Aiai... o copo perdeu um coração."
+    ]
+  },
+
+  quizResult: {
+    title: "Resultado",
+    score: "{correct} de {total} certas",
+    great: "Uau, você conhece a Lulu mesmo! A pixiezinha aprovou ♡",
+    ok: "Nada mal! Dá pra melhorar, mas o carinho valeu ♡",
+    low: "Kkkkk tudo bem, a Lulu ainda gosta de você.",
+    suspicious: "Hmm... você tem certeza que estava tentando? ♡",
+    next: "CONTINUAR ♡"
+  },
 
   /* Falas sutis da detecção de falha deliberada (usadas na Etapa 5) */
   suspicion: [
@@ -121,6 +156,7 @@ const TEXTS = {
     "Um jogo feito com carinho por {eu}, só pra {duda}.",
     "Inspirado na sensação de jogos curtos e pessoais, como Print I Love U, mas com arte, textos e minigames próprios.",
     "League of Legends e a Lulu pertencem à Riot Games. Aqui aparecem só como carinho de fã.",
+    "Música do final: \"From the Start\", de Laufey ♪",
     "Obrigado por jogar ♡"
   ],
 

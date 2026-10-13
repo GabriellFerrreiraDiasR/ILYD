@@ -109,6 +109,13 @@ const Characters = (() => {
         extra: `<path d="${heartPath(184, 74, 6)}" fill="#ffc2d6" ${ln(2.5)}/>`
       }
     };
+    // careta engraçada: piscadinha + língua de fora
+    P.silly = {
+      eyes: dudaEyeHappy(LX, Y) + dudaEye(RX, Y, { dx: -3, dy: -2, iris: 7 }),
+      brows: brow("M88 94 Q100 88 112 95") + brow("M128 101 Q140 96 152 100"),
+      mouth: `<path d="M104 146 Q120 154 136 144" fill="#b9475a" ${ln(3)}/><path d="M117 150 Q124 172 132 150Z" fill="#ff8da1" ${ln(2.5)}/>`,
+      extra: `<path d="M180 70 l9 -5 M182 84 l12 1" fill="none" ${ln(3)}/>`
+    };
     P.letter = P.smile;
     return P[expr] || P.idle;
   }
@@ -279,6 +286,21 @@ const Characters = (() => {
     </svg>`;
   }
 
+  /* =======================================================
+     DISCO DE VINIL — pequeno enfeite ♪ (referência à Laufey)
+     ======================================================= */
+  function vinylSVG() {
+    const grooves = [44, 38, 32, 26].map(r => `<circle cx="60" cy="60" r="${r}" fill="none" stroke="#5b4255" stroke-width="1.5"/>`).join("");
+    return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <circle cx="60" cy="60" r="54" fill="#2d2230" ${ln(3.5)}/>
+      ${grooves}
+      <path d="M24 38 Q34 20 54 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+      <circle cx="60" cy="60" r="19" fill="#ffc2d6" ${ln(3)}/>
+      <circle cx="60" cy="60" r="3.5" fill="#fffdf9" ${ln(2)}/>
+      <text x="60" y="53" text-anchor="middle" font-size="15" fill="#4a2c3d" font-family="'Patrick Hand',cursive">♪</text>
+    </svg>`;
+  }
+
   /* ---------- montagem com troca por imagem ---------- */
 
   const NAMES = { duda: () => GAME_CONFIG.protagonistName, eu: () => GAME_CONFIG.playerName };
@@ -295,7 +317,7 @@ const Characters = (() => {
     }
   }
 
-  const drawers = { duda: dudaSVG, eu: euSVG, mascot: mascotSVG, cat: catSVG, mouse: mouseSVG };
+  const drawers = { duda: dudaSVG, eu: euSVG, mascot: mascotSVG, cat: catSVG, mouse: mouseSVG, vinyl: vinylSVG };
 
   function mount(container, kind, expr = "idle") {
     if (!container || !drawers[kind]) return;

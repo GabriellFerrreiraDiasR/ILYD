@@ -25,6 +25,7 @@
   <div id="app" class="stage">
     <div class="paper-bg" aria-hidden="true"></div>
     <div id="particles" class="particles" aria-hidden="true"></div>
+    <div id="burst" class="burst-layer" aria-hidden="true"></div>
 
     <header class="topbar">
       <button id="btn-sound" class="chip-btn" type="button" aria-pressed="true" aria-label="Som ligado. Clique para desligar">🔊 SOM</button>
@@ -69,6 +70,48 @@
           <div class="art-mascot s1 bob" data-mascot="idle" aria-hidden="true"></div>
           <div class="art-mascot s2 bob delay" data-mascot="happy" aria-hidden="true"></div>
           <div class="art-mascot s3 bob" data-mascot="idle" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ===== QUIZ DA LULU ===== -->
+      <section class="screen" data-screen="QUIZ" aria-labelledby="quiz-title">
+        <div class="quiz">
+          <div class="quiz-stage" aria-hidden="true">
+            <div class="glow"></div>
+            <div class="char quiz-duda breathe" id="quiz-duda"></div>
+            <div class="art-mascot q1 bob" data-mascot="idle"></div>
+            <div class="art-mascot q2 bob delay" id="quiz-cheer" data-mascot="idle"></div>
+            <div class="art-mascot q3 bob" data-mascot="idle"></div>
+            <div class="vinyl spin" id="quiz-vinyl"></div>
+          </div>
+          <div class="paper-card quiz-panel">
+            <h2 id="quiz-title"></h2>
+            <p class="quiz-progress" id="quiz-progress"></p>
+            <p class="quiz-question" id="quiz-question"></p>
+            <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+            <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></div>
+            <button class="btn btn-primary" id="quiz-next" type="button" hidden></button>
+            <p class="quiz-hint" id="quiz-hint"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RESULTADO DO QUIZ ===== -->
+      <section class="screen" data-screen="QUIZ_RESULT" aria-labelledby="quiz-result-title">
+        <div class="quiz">
+          <div class="quiz-stage" aria-hidden="true">
+            <div class="glow"></div>
+            <div class="char quiz-duda breathe" id="quiz-result-duda"></div>
+            <div class="art-mascot q1 bob" data-mascot="happy"></div>
+            <div class="art-mascot q2 bob delay" data-mascot="happy"></div>
+            <div class="art-mascot q3 bob" data-mascot="idle"></div>
+          </div>
+          <div class="paper-card quiz-panel">
+            <h2 id="quiz-result-title"></h2>
+            <p class="quiz-score" id="quiz-result-score"></p>
+            <p class="quiz-result-msg" id="quiz-result-msg"></p>
+            <button class="btn btn-primary" id="btn-quiz-continue" type="button"></button>
+          </div>
         </div>
       </section>
 
@@ -138,6 +181,7 @@
   <script src="js/dialogue.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/screens.js"></script>
+  <script src="js/miniGameQuiz.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

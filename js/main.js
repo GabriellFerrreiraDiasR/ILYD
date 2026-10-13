@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   Dialogue.init();
   Navigation.init();
   Screens.init();
+  Quiz.init();
 
   Navigation.go(GAME_STATES.MENU, { save: false, instant: true });
 });

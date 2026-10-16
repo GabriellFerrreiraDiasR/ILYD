@@ -215,7 +215,7 @@ const Characters = (() => {
       <!-- brinco de cruz -->
       <g><path d="M75 140 v17 M68 147 h14" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/>
          <path d="M75 140 v17 M68 147 h14" fill="none" stroke="#d6dae6" stroke-width="3" stroke-linecap="round"/></g>
-      ${dark ? `<rect x="0" y="0" width="240" height="340" fill="#8c0f1f" opacity=".16"/>` : ""}
+      ${dark ? `<ellipse cx="120" cy="124" rx="43" ry="54" fill="#6b0a18" opacity=".16"/><path d="M96 150 Q120 160 144 150" fill="none" stroke="#8c0f1f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>` : ""}
     </svg>`;
   }
 

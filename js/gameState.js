@@ -39,7 +39,8 @@ function createDefaultState() {
     quizIndex: 0,
     quizCorrect: 0,
     quizIntentScore: 0,           // parte do intentionalFailureScore vinda do quiz
-    quizWrongStreak: 0            // erros seguidos no quiz
+    quizWrongStreak: 0,           // erros seguidos no quiz
+    catMouse: null                // resultado do minigame 2: { hits, catClicks, missed, spawnedMice, accuracy, rating }
   };
 }
 

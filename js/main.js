@@ -10,6 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
   Navigation.init();
   Screens.init();
   Quiz.init();
+  Interludes.init();
+  CatsMice.init();
 
   Navigation.go(GAME_STATES.MENU, { save: false, instant: true });
 });

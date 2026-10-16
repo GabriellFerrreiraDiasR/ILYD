@@ -124,7 +124,9 @@ const Screens = {
     Hud.hide();
     document.getElementById("credits-body").innerHTML =
       TEXTS.credits.map(t => `<p>${UI.fill(t).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</p>`).join("");
-    Particles.start({ max: 10, interval: 1000 });
+    Particles.setGlyphs(["♥", "♡", "✦", "✧", "✨", "♪"]);
+    Particles.start({ max: 12, interval: 900 });
+    AudioSys.playMusic("fromTheStart");     // assets/audio/from-the-start.mp3 (coloque o seu arquivo)
     document.getElementById("btn-credits-back").focus({ preventScroll: true });
   }
 };

@@ -115,6 +115,68 @@
         </div>
       </section>
 
+      <!-- ===== INTERLÚDIOS (1 e 2 usam a mesma cena) ===== -->
+      <section class="screen" data-screen="INTERLUDE" aria-label="Interlúdio">
+        <div class="scene duo-scene">
+          <div class="glow"></div>
+          <div class="floor"></div>
+          <div class="duo">
+            <div class="char duo-duda breathe" id="il-duda"></div>
+            <div class="char duo-eu breathe" id="il-eu"></div>
+          </div>
+          <div class="art-mascot s1 bob" data-mascot="idle" aria-hidden="true"></div>
+          <div class="art-mascot s2 bob delay" data-mascot="happy" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ===== GATOS E RATOS ===== -->
+      <section class="screen" data-screen="CATS_MICE" aria-labelledby="cm-title">
+        <div class="quiz">
+          <div class="quiz-stage" aria-hidden="true">
+            <div class="glow"></div>
+            <div class="char quiz-duda breathe" id="cm-duda"></div>
+            <div class="art-mascot q1 bob" data-mascot="idle"></div>
+            <div class="art-mascot q2 bob delay" data-mascot="happy"></div>
+            <div class="art-mascot q3 bob" data-mascot="idle"></div>
+          </div>
+          <div class="paper-card quiz-panel cm-panel">
+            <h2 id="cm-title"></h2>
+
+            <div id="cm-intro">
+              <h3 id="cm-rules-title" class="cm-rules-title"></h3>
+              <ul id="cm-rules" class="cm-rules"></ul>
+              <div class="cm-demo" aria-hidden="true">
+                <span class="cm-demo-item ok"><span id="cm-demo-mouse"></span><small>clique ✓</small></span>
+                <span class="cm-demo-item no"><span id="cm-demo-cat"></span><small>não clique ✗</small></span>
+              </div>
+              <button class="btn btn-primary" id="cm-start" type="button"></button>
+            </div>
+
+            <div id="cm-play" hidden>
+              <div class="cm-head">
+                <div class="cm-timer" aria-hidden="true"><div class="cm-bar" id="cm-bar"></div></div>
+                <span class="cm-seconds" id="cm-seconds" role="timer" aria-live="off"></span>
+              </div>
+              <div class="cm-score">
+                <span><span id="cm-label-mice"></span>: <b id="cm-mice">0</b></span>
+                <span><span id="cm-label-cats"></span>: <b id="cm-cats">0</b></span>
+              </div>
+              <div class="cm-board">
+                <div class="cm-grid" id="cm-grid"></div>
+                <div class="cm-count" id="cm-count" hidden aria-live="assertive"></div>
+              </div>
+            </div>
+
+            <div id="cm-result" hidden>
+              <h3 class="cm-rules-title" id="cm-result-title"></h3>
+              <p class="cm-stats" id="cm-result-stats"></p>
+              <p class="quiz-result-msg" id="cm-result-msg" role="status"></p>
+              <button class="btn btn-primary" id="cm-continue" type="button"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== CRÉDITOS ===== -->
       <section class="screen" data-screen="CREDITS" aria-labelledby="credits-title">
         <div class="card-center">
@@ -182,6 +244,8 @@
   <script src="js/navigation.js"></script>
   <script src="js/screens.js"></script>
   <script src="js/miniGameQuiz.js"></script>
+  <script src="js/interludes.js"></script>
+  <script src="js/miniGameCatsMice.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

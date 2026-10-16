@@ -54,10 +54,10 @@ const Hud = {
   },
 
   /* Atualiza os corações (nunca chega a zero: o jogo não tem "game over") */
-  setHearts(n) {
+  setHearts(n, anim = "shake") {
     gameState.hearts = Math.max(1, Math.min(GAME_CONFIG.maxHearts, n));
     this.render();
-    this.animate("shake");
+    if (anim) this.animate(anim);
   },
 
   animate(cls) {

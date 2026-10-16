@@ -6,8 +6,6 @@
 
 /* Em qual etapa de desenvolvimento cada estado será construído */
 const STAGE_OF = {
-  QUIZ: 2, QUIZ_RESULT: 2,
-  INTERLUDE_1: 3, CATS_MICE: 3, INTERLUDE_2: 3,
   LETTER: 4, NORMAL_ENDING: 4,
   SECRET_TRANSITION: 5, SECRET_ENDING: 5
 };
@@ -50,7 +48,7 @@ const Navigation = {
       this.current = name;
       document.body.dataset.screen = name;
       const handler = this.handlers[name];
-      const section = this.section(handler ? name : "PLACEHOLDER");
+      const section = this.section(handler ? (handler.section || name) : "PLACEHOLDER");
       section.classList.add("active");
       section.scrollTop = 0;
 

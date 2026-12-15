@@ -1,4 +1,4 @@
-# Para Duda ♡
+
 
 Um joguinho 2D que roda direto no navegador (HTML + CSS + JavaScript, sem instalar nada).
 
